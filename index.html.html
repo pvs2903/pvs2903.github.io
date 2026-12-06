@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisha Surve Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research engineer's portfolio, read by recruiters and professors
+   IDEA a lab system diagram: her real RAG pipeline drawn as stations on one route
+   PICTURE SVG pipeline from 40 tender PDFs to top-3 answers, green signal band behind
+   COLOUR white, ink #0b0b10, signal green #00a862, mist #eafaf2; night #07130d
+   TYPE Space Grotesk 500/700 display + Inter text
+   LAYOUT title and links across the top, pipeline full width beneath; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#4a4f57,#a7bdb1);--green:light-dark(#00a862,#2fd08a);--mist:light-dark(#eafaf2,#0e2419);--line:light-dark(#d9e4de,#1f3a2c);--card:light-dark(#ffffff,#0b1d14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:12px max(5vw,16px)}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--green)}
+</style>
+<nav><div class="wrap"><b>Prisha Surve</b><a href="#research">Research</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(36px,5vw,52px);font-weight:700}
+.hero p{font-size:17px;max-width:62ch;margin:14px 0 0;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.fact{border-top:2px solid var(--green);padding-top:8px}
+.fact strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;white-space:nowrap}
+.fact span{font-size:14px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.go{background:var(--green);border-color:var(--green);color:#fff}
+.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Prisha Surve: LLM reliability, agentic AI and retrieval</h1>
+    <p>Final-year Computer Science student at K.J. Somaiya School of Engineering, Mumbai, also pursuing Data Science at IIT Madras. I've done two research internships at IIT Bombay, studying hallucinations in LLM-generated code and building a multi-agent RAG system.</p>
+    <div class="links">
+      <a class="btn go" href="https://www.linkedin.com/in/prisha-surve">LinkedIn</a>
+      <a class="btn" href="#contact">surveprisha@gmail.com</a>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact"><strong>9.68</strong><span>CGPA out of 10</span></div>
+    <div class="fact"><strong>2</strong><span>Research internships, IIT Bombay</span></div>
+    <div class="fact"><strong>96%</strong><span>Sign language recognition accuracy</span></div>
+    <div class="fact"><strong>50%</strong><span>Fewer LLM API calls with semantic caching</span></div>
+  </div>
+</div></header>
+
+<style>
+.pipe{background:var(--mist);border-block:1px solid var(--line)}
+.pipe h2{font-size:clamp(22px,2.6vw,28px)}
+.pipe .sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+.fig{position:relative;height:300px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:500 14px Inter,sans-serif;fill:var(--ink)}
+svg .num{font:700 20px "Space Grotesk",sans-serif;fill:var(--green)}
+@media(max-width:900px){.fig{height:520px}}
+</style>
+<section class="band pipe" aria-labelledby="pipe-h"><div class="wrap">
+  <h2 id="pipe-h">How my tender-analysis RAG system answers a question</h2>
+  <p class="sub">IIT Bombay, Department of Civil Engineering, 2025. From 40 long PDFs to the 3 tenders that matter.</p>
+  <div class="fig" id="fig"><svg id="pipeSvg" role="img" aria-label="Pipeline: 40 tender PDFs are ingested asynchronously, organized into 7 standard sections, a query agent routes each question, pgvector retrieval ranks sections by cosine similarity, and the top 3 tenders are returned."></svg></div>
+</div></section>
+
+<style>
+.sec h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:21px}
+.meta{font-size:14px;color:var(--mute);margin:6px 0 12px}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:13px;background:var(--mist);border-radius:6px;padding:3px 9px}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="research"><div class="wrap">
+  <h2>Research experience</h2>
+  <div class="grid2">
+    <article class="card">
+      <h3>Logical hallucinations in LLM-generated code</h3>
+      <p class="meta">Research Intern, Dept. of Computer Engineering, IIT Bombay · May–July 2026</p>
+      <ul>
+        <li>Studied code that compiles and looks correct but is logically wrong.</li>
+        <li>Evaluated GPT and Llama models in single-model and agentic setups; agentic approaches improved performance by 11.2 and 9.6 percentage points.</li>
+        <li>Researched taxonomies, causes and detection methods for logical hallucinations.</li>
+      </ul>
+      <div class="tags"><span>LLMs</span><span>Agentic AI</span><span>Evaluation</span><span>Python</span></div>
+    </article>
+    <article class="card">
+      <h3>Multi-agent RAG for tender analysis</h3>
+      <p class="meta">Summer Intern, Dept. of Civil Engineering, IIT Bombay · May–July 2025</p>
+      <ul>
+        <li>Built a 3-agent RAG pipeline for 40 tender documents of 100+ pages each, standardized into 7 sections.</li>
+        <li>Section-level semantic retrieval with SentenceTransformers and pgvector, returning the top 3 tenders per query.</li>
+        <li>Designed a clause-level PostgreSQL store with asynchronous PDF ingestion (asyncio, asyncpg).</li>
+      </ul>
+      <div class="tags"><span>RAG</span><span>pgvector</span><span>PostgreSQL</span><span>asyncio</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band sec" id="projects" style="padding-top:0"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="grid2">
+    <article class="card">
+      <h3>Agentic heart disease severity assessment</h3>
+      <p class="meta">In progress</p>
+      <ul>
+        <li>Users upload a medical report; clinical values are extracted automatically and a severity assessment is returned.</li>
+        <li>Dual-opinion design: a two-stage binary ML model and an LLM each give an opinion, and a critic agent reconciles them.</li>
+        <li>SHAP explanations show which clinical features drive each prediction.</li>
+      </ul>
+      <div class="tags"><span>Agentic AI</span><span>scikit-learn</span><span>LLMs</span><span>SHAP</span></div>
+    </article>
+    <article class="card">
+      <h3>LLM cost optimization with semantic caching</h3>
+      <p class="meta">FastAPI service</p>
+      <ul>
+        <li>Caching layer combining MD5 exact-match hashing with embedding similarity to catch rephrased queries.</li>
+        <li>TTL expiration, LRU eviction and analytics for hit rate, token savings and cost.</li>
+        <li>50% cache hit rate and 50% fewer API calls in a 20-query benchmark, about 800 tokens saved per hit.</li>
+      </ul>
+      <div class="tags"><span>FastAPI</span><span>Embeddings</span><span>Python</span></div>
+    </article>
+    <article class="card">
+      <h3>Indian Sign Language recognition</h3>
+      <p class="meta">Deep learning</p>
+      <ul>
+        <li>Self-recorded dataset of 58 actions × 30 videos, with varied background, lighting and noise.</li>
+        <li>MediaPipe landmarks fed to a multi-layer LSTM with batch normalization, dropout and early stopping.</li>
+        <li>96% classification accuracy; built toward accessible learning for India's deaf and mute community.</li>
+      </ul>
+      <div class="tags"><span>TensorFlow</span><span>Keras</span><span>LSTM</span><span>MediaPipe</span></div>
+    </article>
+    <article class="card">
+      <h3>Achievements</h3>
+      <ul>
+        <li>Top 50 finalist, KSP Datathon 2024.</li>
+        <li>Topper Badge in Programming in Python, IIT Madras.</li>
+        <li>Top 5% (95/100), NPTEL Applied Positive Psychology.</li>
+        <li>FY Representative, Super Mileage Car Team–Eta.</li>
+      </ul>
+    </article>
+  </div>
+  <p class="note">Code for these projects is in private repositories and available on request.</p>
+</div></section>
+
+<style>
+.skills{background:var(--mist);border-block:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:12em minmax(0,1fr);gap:8px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.srow b{font-family:"Space Grotesk",sans-serif;font-size:17px}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec skills" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="srow"><b>AI / ML</b><span>Large language models, RAG, agentic AI, NLP, deep learning, LSTM, explainable AI (SHAP)</span></div>
+  <div class="srow"><b>Frameworks</b><span>TensorFlow, Keras, scikit-learn, SentenceTransformers, FastAPI, MediaPipe, Pandas, NumPy</span></div>
+  <div class="srow"><b>Data</b><span>PostgreSQL, pgvector, MongoDB, SQL, asyncio</span></div>
+  <div class="srow"><b>Languages and tools</b><span>Python, Java, C, JavaScript, Git</span></div>
+</div></section>
+
+<section class="band sec" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="grid2">
+    <div class="card"><h3>K.J. Somaiya School of Engineering</h3><p class="meta">B.Tech, Computer Science · expected June 2027</p><p style="margin:0">CGPA 9.68/10. Coursework: Artificial Intelligence, Natural Language Processing, Edge AI.</p></div>
+    <div class="card"><h3>Indian Institute of Technology Madras</h3><p class="meta">Data Science (online) · expected June 2027</p><p style="margin:0">Coursework: Deep Learning and Generative AI, Machine Learning Foundations, Techniques and Practice, Statistics.</p></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--green);color:#fff}
+footer h2{font-size:clamp(28px,3.4vw,40px)}
+footer p{max-width:60ch;margin:10px 0 18px}
+footer .btn{border-color:#fff;color:#fff}
+footer .addr{font-weight:600}
+</style>
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>Open to research and AI/ML internships in LLM reliability, agentic systems and retrieval.</p>
+  <p class="addr">surveprisha@gmail.com</p>
+  <div class="links"><a class="btn" href="mailto:surveprisha@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/prisha-surve">LinkedIn</a></div>
+</div></footer>
+
+<script>
+{
+const steps=[
+  {n:"40",t:"Tender PDFs",d:"100+ pages each"},
+  {n:"async",t:"Ingestion",d:"asyncio + asyncpg"},
+  {n:"7",t:"Standard sections",d:"clause-level store"},
+  {n:"agent",t:"Query routing",d:"LLM classifies query"},
+  {n:"cos",t:"pgvector search",d:"section similarity"},
+  {n:"3",t:"Top tenders",d:"returned per query"}
+];
+const s=document.getElementById('pipeSvg');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;
+  if(!W||!H)return;
+  const vert=H>400;
+  const n=steps.length;
+  let out='';
+  const pts=steps.map((st,i)=>{
+    if(vert){const y=40+i*(H-80)/(n-1);return{x:44,y};}
+    const x=60+i*(W-120)/(n-1);return{x,y:H*0.42};
+  });
+  out+=`<polyline points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round"/>`;
+  pts.forEach((p,i)=>{
+    const st=steps[i];
+    const big=st.n.length<=2;
+    out+=`<circle cx="${p.x}" cy="${p.y}" r="26" fill="var(--bg)" stroke="var(--green)" stroke-width="4"/>`;
+    out+=`<text x="${p.x}" y="${p.y+(big?7:5)}" text-anchor="middle" class="${big?'num':''}" style="${big?'':'font-size:12px;font-weight:600;fill:var(--green)'}">${st.n}</text>`;
+    if(vert){
+      out+=`<text x="${p.x+44}" y="${p.y-4}" style="font-weight:600;font-size:16px">${st.t}</text>`;
+      out+=`<text x="${p.x+44}" y="${p.y+16}" style="fill:var(--mute)">${st.d}</text>`;
+    }else{
+      const small=W<900;
+      out+=`<text x="${p.x}" y="${p.y+56}" text-anchor="middle" style="font-weight:600;font-size:${small?14:16}px">${st.t}</text>`;
+      out+=`<text x="${p.x}" y="${p.y+76}" text-anchor="middle" style="fill:var(--mute);font-size:${small?13:14}px">${st.d}</text>`;
+    }
+  });
+  s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);
+ro.observe(s);
+draw();
+}
+</script>
+</body>
+</html>
